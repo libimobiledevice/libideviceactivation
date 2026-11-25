@@ -35,7 +35,11 @@
 #ifdef IDEVICE_ACTIVATION_STATIC
   #define IDEVICE_ACTIVATION_API
 #elif defined(_WIN32)
-  #define IDEVICE_ACTIVATION_API __declspec( dllexport )
+  #ifdef DLL_EXPORT
+    #define IDEVICE_ACTIVATION_API __declspec( dllexport )
+  #else
+    #define IDEVICE_ACTIVATION_API
+  #endif
 #else
   #if __GNUC__ >= 4
     #define IDEVICE_ACTIVATION_API __attribute__((visibility("default")))

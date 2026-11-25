@@ -32,13 +32,7 @@ extern "C" {
 #include <plist/plist.h>
 
 #ifndef IDEVICE_ACTIVATION_API
-  #ifdef IDEVICE_ACTIVATION_STATIC
-    #define IDEVICE_ACTIVATION_API
-  #elif defined(_WIN32)
-    #define IDEVICE_ACTIVATION_API __declspec(dllimport)
-  #else
-    #define IDEVICE_ACTIVATION_API
-  #endif
+  #define IDEVICE_ACTIVATION_API
 #endif
 
 typedef enum {
