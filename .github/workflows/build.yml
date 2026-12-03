@@ -238,12 +238,12 @@ jobs:
     - name: install additional requirements
       run: |
           mkdir deps
-          FILENAME="libcurl-8.10.1-static.tar.bz2"
-          curl -o $FILENAME.b64 -Ls "https://gist.githubusercontent.com/nikias/f988af36f51e4a6f28c36d52cafe7c83/raw/9a3612ea15d58da8e9574736d44e192732ce5446/libcurl-8.10.1-static-${{matrix.arch}}-windows-${{env.dest}}.tar.bz2"
+          FILENAME="libcurl-8.23.0-static.tar.bz2"
+          curl -o $FILENAME.b64 -Ls "https://gist.github.com/nikias/a04b1f2f2545d45ce7fcb599523698f8/raw/759eec66595e436f288a4e5b28f23e1d28240a85/libcurl-8.23.0-static_${{matrix.arch}}-windows-${{env.dest}}.tar.bz2"
           base64 -d < $FILENAME.b64 > $FILENAME
           tar -C deps -xjf $FILENAME
           echo "LIBCURL_CFLAGS=-I`pwd`/deps/include -DCURL_STATICLIB" >> $GITHUB_ENV
-          echo "LIBCURL_LIBS=-Xlinker `pwd`/deps/lib/libcurl.a -Xlinker /${{env.dest}}/lib/libzstd.a -Xlinker /${{env.dest}}/lib/libz.a -Xlinker -lws2_32 -Xlinker -lcrypt32 -Xlinker -lwldap32 -Xlinker -lbcrypt -Xlinker -lssl -Xlinker -lcrypto" >> $GITHUB_ENV
+          echo "LIBCURL_LIBS=-Xlinker `pwd`/deps/lib/libcurl.a -Xlinker /${{env.dest}}/lib/libzstd.a -Xlinker /${{env.dest}}/lib/libz.a -Xlinker -lws2_32 -Xlinker -liphlpapi -Xlinker -lcrypt32 -Xlinker -lwldap32 -Xlinker -lbcrypt -Xlinker -lssl -Xlinker -lcrypto" >> $GITHUB_ENV
     - name: autogen
       run: |
           ./autogen.sh \
